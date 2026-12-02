@@ -126,3 +126,7 @@ For images, media, logos, illustrations, backgrounds, avatars, screenshots, or o
 - Do not mix setDate() or getDate() local-time methods with ISO date strings.
 - Access window, document, navigator, and localStorage only in client components and only after the browser has mounted when necessary.
 - next/image requires static-export-compatible image configuration; do not restore the default server image optimizer.
+
+## PWA And Offline Support
+
+For PWA, home-screen installation, "установка сайта как приложения", or offline support, use the [pwa skill](.opencode/skills/pwa/SKILL.md).

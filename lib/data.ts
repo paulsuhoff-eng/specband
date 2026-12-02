@@ -308,6 +308,15 @@ export const galleryPhotos: GalleryPhoto[] = [
 
 export const galleryVideos: GalleryVideo[] = [
   {
+    title: "Промо 2027",
+    event: "Промо",
+    cover: "/assets/gallery/video-cover-8.jpg",
+    coverFallback: "/assets/gallery/video-cover-8.jpg",
+    embedUrl:
+      "https://vkvideo.ru/video_ext.php?oid=-106158274&id=456239265&autoplay=1",
+    vertical: false,
+  },
+  {
     title: "Промо 2026 ч.1",
     event: "Промо",
     cover:
@@ -325,16 +334,6 @@ export const galleryVideos: GalleryVideo[] = [
     coverFallback: "/assets/gallery/video-cover-2.jpg",
     embedUrl:
       "https://vkvideo.ru/video_ext.php?oid=-106158274&id=456239224&hash=004ae4612cf0ad72&hd=4&autoplay=1",
-    vertical: false,
-  },
-  {
-    title: "Промо 2023",
-    event: "Промо",
-    cover:
-      "https://sun9-2.vkuserphoto.ru/mDzxPdC7sLXr5GdMHQSXxXcQJsukg6HTIWySgg/Z52vlqEMbp0.jpg",
-    coverFallback: "/assets/gallery/video-cover-3.jpg",
-    embedUrl:
-      "https://vkvideo.ru/video_ext.php?oid=-106158274&id=456239086&hash=978e2624875b430b&hd=4&autoplay=1",
     vertical: false,
   },
   {
