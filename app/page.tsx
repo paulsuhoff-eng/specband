@@ -30,7 +30,7 @@ export default function HomePage() {
       <div className="relative isolate min-h-[calc(100vh-4rem)] overflow-hidden flex flex-col">
         <div className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_center,#2b1d11_0%,#140d08_55%,#0b0705_100%)]" />
         <Image
-          src="/assets/spec-stage-bg.jpg"
+          src="/assets/spec-stage-bg.webp"
           alt=""
           width={2560}
           height={1707}
@@ -51,10 +51,10 @@ export default function HomePage() {
 
           <h1 className="flex w-full max-w-3xl justify-center animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-150">
             <Image
-              src="/assets/spec-logo.png"
+              src="/assets/spec-logo.webp"
               alt="СПЕЦИИ"
-              width={4167}
-              height={1667}
+              width={1600}
+              height={640}
               priority
               className="h-auto w-full drop-shadow-[0_0_40px_rgba(241,195,95,0.35)]"
             />
@@ -190,10 +190,10 @@ export default function HomePage() {
 
       <div className="relative isolate flex min-h-[36rem] flex-col overflow-hidden bg-background">
         <Image
-          src="/assets/spec-stage-bg-2.jpg"
+          src="/assets/spec-stage-bg-2.webp"
           alt=""
-          width={7517}
-          height={5011}
+          width={2560}
+          height={1706}
           sizes="100vw"
           priority
           className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover"

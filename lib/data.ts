@@ -104,7 +104,7 @@ export const frontmen: Frontman[] = [
   {
     name: "Полина Гумерова",
     role: "Вокал · фронтвумен",
-    photo: "/assets/frontmen/polina.jpg",
+    photo: "/assets/frontmen/polina.webp",
     text:
       "Нежный, мягкий тембр и загадочное обаяние обворожительной Полины. " +
       "Она привносит в звучание группы глубину и чувственность: проникновенные " +
@@ -123,10 +123,10 @@ export const eventTypes: EventType[] = [
     text: "Трогательный первый танец, заводной вечер и танцпол до утра.",
     icon: Cake,
     image: {
-      src: "/assets/events/wedding.png",
+      src: "/assets/events/wedding.webp",
       alt: "Выступление на свадьбе",
-      width: 1920,
-      height: 1280,
+      width: 1200,
+      height: 800,
     },
   },
   {
@@ -134,10 +134,10 @@ export const eventTypes: EventType[] = [
     text: "Задаём атмосферу праздника и объединяем команду драйвом.",
     icon: Briefcase,
     image: {
-      src: "/assets/events/corporate.jpeg",
+      src: "/assets/events/corporate.webp",
       alt: "Выступление на корпоративе",
-      width: 2624,
-      height: 1744,
+      width: 1200,
+      height: 798,
     },
   },
   {
@@ -145,10 +145,10 @@ export const eventTypes: EventType[] = [
     text: "Хиты под настроение любой компании — просто включите нас.",
     icon: PartyPopper,
     image: {
-      src: "/assets/events/party.jpg",
+      src: "/assets/events/party.webp",
       alt: "Выступление на вечеринке",
-      width: 2048,
-      height: 1366,
+      width: 1200,
+      height: 800,
     },
   },
   {
@@ -156,10 +156,10 @@ export const eventTypes: EventType[] = [
     text: "Масштабные концерты, фестивали и городские сцены — мощный живой звук для больших аудиторий.",
     icon: Mic2,
     image: {
-      src: "/assets/events/big-show.jpg",
+      src: "/assets/events/big-show.webp",
       alt: "Крупное выступление на сцене",
-      width: 1920,
-      height: 1280,
+      width: 1200,
+      height: 800,
     },
   },
 ];
@@ -251,58 +251,58 @@ export type GalleryVideo = {
 
 export const galleryPhotos: GalleryPhoto[] = [
   {
-    src: "/assets/gallery/gallery-01.jpg",
+    src: "/assets/gallery/gallery-01.webp",
     alt: "Выступление кавер-группы «Специи»",
     event: "Моменты",
     aspectRatio: 1634 / 1634,
   },
   {
-    src: "/assets/gallery/gallery-02.jpg",
+    src: "/assets/gallery/gallery-02.webp",
     alt: "Выступление кавер-группы «Специи»",
     event: "Моменты",
-    aspectRatio: 2500 / 1667,
+    aspectRatio: 1800 / 1200,
   },
   {
-    src: "/assets/gallery/gallery-03.jpg",
+    src: "/assets/gallery/gallery-03.webp",
     alt: "Выступление кавер-группы «Специи»",
     event: "Моменты",
-    aspectRatio: 2560 / 1707,
+    aspectRatio: 1800 / 1200,
   },
   {
-    src: "/assets/gallery/gallery-04.jpg",
+    src: "/assets/gallery/gallery-04.webp",
     alt: "Выступление кавер-группы «Специи»",
     event: "Моменты",
-    aspectRatio: 2261 / 1696,
+    aspectRatio: 1800 / 1350,
   },
   {
-    src: "/assets/gallery/gallery-05.png",
+    src: "/assets/gallery/gallery-05.webp",
     alt: "Выступление кавер-группы «Специи»",
     event: "Моменты",
     aspectRatio: 768 / 1365,
   },
   {
-    src: "/assets/gallery/gallery-06.jpg",
+    src: "/assets/gallery/gallery-06.webp",
     alt: "Выступление кавер-группы «Специи»",
     event: "Моменты",
-    aspectRatio: 1988 / 1988,
+    aspectRatio: 1800 / 1800,
   },
   {
-    src: "/assets/gallery/gallery-07.png",
+    src: "/assets/gallery/gallery-07.webp",
     alt: "Выступление кавер-группы «Специи»",
     event: "Моменты",
-    aspectRatio: 1152 / 2048,
+    aspectRatio: 1012 / 1800,
   },
   {
-    src: "/assets/gallery/gallery-08.jpg",
+    src: "/assets/gallery/gallery-08.webp",
     alt: "Выступление кавер-группы «Специи»",
     event: "Моменты",
-    aspectRatio: 2500 / 1667,
+    aspectRatio: 1800 / 1200,
   },
   {
-    src: "/assets/gallery/gallery-09.jpg",
+    src: "/assets/gallery/gallery-09.webp",
     alt: "Концерт кавер-группы «Специи»",
     event: "Моменты",
-    aspectRatio: 5000 / 4558,
+    aspectRatio: 1800 / 1640,
   },
 ];
 
@@ -310,8 +310,8 @@ export const galleryVideos: GalleryVideo[] = [
   {
     title: "Промо 2027",
     event: "Промо",
-    cover: "/assets/gallery/video-cover-8.jpg",
-    coverFallback: "/assets/gallery/video-cover-8.jpg",
+    cover: "/assets/gallery/video-cover-8.webp",
+    coverFallback: "/assets/gallery/video-cover-8.webp",
     embedUrl:
       "https://vkvideo.ru/video_ext.php?oid=-106158274&id=456239265&autoplay=1",
     vertical: false,
@@ -321,7 +321,7 @@ export const galleryVideos: GalleryVideo[] = [
     event: "Промо",
     cover:
       "https://sun9-9.vkuserphoto.ru/impg/RKYsXIeCMCjbM7qSVQX4QcB1PCLfWIZ8JH-tig/mawxQBaygfk.jpg?size=1280x720&quality=95&sign=23b51cbbbd8067d4c9e251e8a26a7aa3&c_uniq_tag=iqQXduxkEIVa4wv5CJLixNLTcS4QbB8LZIKS8Eep3Gk&type=video_thumb",
-    coverFallback: "/assets/gallery/video-cover-1.jpg",
+    coverFallback: "/assets/gallery/video-cover-1.webp",
     embedUrl:
       "https://vkvideo.ru/video_ext.php?oid=-106158274&id=456239226&hash=78d6dac7c251e730&hd=4&autoplay=1",
     vertical: false,
@@ -331,7 +331,7 @@ export const galleryVideos: GalleryVideo[] = [
     event: "Промо",
     cover:
       "https://sun9-77.vkuserphoto.ru/impg/XnhJGmRC-lM0TPzZ67_vU6Adq5aSggl_BgTx9A/Xt2jmBbJib8.jpg?size=1280x720&quality=95&sign=24df2e9248dcdc8acb4f028d753714f9&c_uniq_tag=KRYxWTlwY5ZGY3MBOeisoW7CRXAhXUB31sLs2hChC_0&type=video_thumb",
-    coverFallback: "/assets/gallery/video-cover-2.jpg",
+    coverFallback: "/assets/gallery/video-cover-2.webp",
     embedUrl:
       "https://vkvideo.ru/video_ext.php?oid=-106158274&id=456239224&hash=004ae4612cf0ad72&hd=4&autoplay=1",
     vertical: false,
@@ -341,7 +341,7 @@ export const galleryVideos: GalleryVideo[] = [
     event: "Промо",
     cover:
       "https://sun9-80.vkuserphoto.ru/impg/o5fXB3m3M28v4viYFHmKYhSBP1PVmSmoeE2Ukg/y-Ab7W9Wmco.jpg?size=940x1672&quality=95&sign=62332067fd45a9fb4bf0655ca25fa16a&c_uniq_tag=dC0nU5OuBOsD22y6Rm0vkKUlk6WFEIxKG7XdrssRWPs&type=video_thumb",
-    coverFallback: "/assets/gallery/video-cover-4.jpg",
+    coverFallback: "/assets/gallery/video-cover-4.webp",
     embedUrl:
       "https://vkvideo.ru/video_ext.php?oid=-106158274&id=456239231&hash=fa3a29ca2b891ec6&hd=4&autoplay=1",
     vertical: true,
@@ -351,7 +351,7 @@ export const galleryVideos: GalleryVideo[] = [
     event: "Промо",
     cover:
       "https://sun9-68.vkuserphoto.ru/impg/UVgopwcIZRmPO78PgUTIlLjoFLNxEJTn3x691A/quMUq4mJwms.jpg?size=1152x2048&quality=95&sign=f55b6f515180521cebe1cd1b1d8e5f57&c_uniq_tag=zqmBL_B1srIhneOgNnc9AiRACfB5nQYcR5FaX7C79Yk&type=video_thumb",
-    coverFallback: "/assets/gallery/video-cover-5.jpg",
+    coverFallback: "/assets/gallery/video-cover-5.webp",
     embedUrl:
       "https://vkvideo.ru/video_ext.php?oid=-106158274&id=456239254&hash=78681bc083ac8328&hd=4&autoplay=1",
     vertical: true,
@@ -361,7 +361,7 @@ export const galleryVideos: GalleryVideo[] = [
     event: "Промо",
     cover:
       "https://sun9-46.vkuserphoto.ru/impg/tuOwtAMOC89ut7BI9ZhWiJd10DRg71yfPxDbOw/zMKRNcmthv4.jpg?size=876x1558&quality=95&sign=76cc5ea3d85e9e7e3f10d0bf9c553e2b&c_uniq_tag=UnQFCWskV9uuAfIhjehfUgPpBtq18nGqtGVlyu3wWcM&type=video_thumb",
-    coverFallback: "/assets/gallery/video-cover-6.jpg",
+    coverFallback: "/assets/gallery/video-cover-6.webp",
     embedUrl:
       "https://vkvideo.ru/video_ext.php?oid=-106158274&id=456239250&hash=9b330366021c259a&hd=4&autoplay=1",
     vertical: true,
@@ -371,7 +371,7 @@ export const galleryVideos: GalleryVideo[] = [
     event: "Лайв",
     cover:
       "https://sun9-8.vkuserphoto.ru/impg/GN0xI2NiGhfz64Hs6MqDAFbIpYIhOuVQ76nXfQ/N7m343t-H0c.jpg?size=1152x2048&quality=95&sign=6aae21eb6cd70548e8fee998b1fcf0cc&c_uniq_tag=KbT7C7RowJ_Y8Tiy6DUQiE3U1p1Xurs0DHameT1JMcY&type=video_thumb",
-    coverFallback: "/assets/gallery/video-cover-7.jpg",
+    coverFallback: "/assets/gallery/video-cover-7.webp",
     embedUrl:
       "https://vkvideo.ru/video_ext.php?oid=-106158274&id=456239256&hash=0f9c729be138b379&hd=4&autoplay=1",
     vertical: true,
