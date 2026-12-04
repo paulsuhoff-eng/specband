@@ -1,132 +1,189 @@
-# SourceCraft Static Site Template
+# СПЕЦИИ — лендинг кавер-группы
 
-## Hard Rules
+Одностраничный сайт кавер-группы «СПЕЦИИ» (Екатеринбург). Статическая сборка
+Next.js, правится локально, публикуется через GitHub на tatnet.
 
-- Work as autonomously as possible.
-- This template builds static frontend sites only.
-- Never add databases, application API routes, Server Actions, server-side mutations, authentication servers, background jobs, or runtime persistence.
-- Keep next.config.ts configured with output: "export".
-- Use docker compose, not docker-compose.
-- Use only port 8080. Browser smoke tests go through http://localhost:8080 with playwright-cli.
-- Never shut down the dev server. Starting it and restarting or recreating the app container are allowed.
-- Run build, check, lint, format, and typecheck commands locally on the host, never through docker compose exec.
-- Keep app/api/health/route.ts as a build-generated static response.
-- Keep BridgeProvider, its handshake behavior, the inspector integration, and Toaster intact.
+Этот файл — точка входа для новой сессии. Читай его целиком перед первой правкой:
+здесь есть всё, что нельзя вывести из кода (откуда проект, как публикуется, что
+ломать нельзя).
 
-## Environment
+## Что это и где живёт
 
-- Tech stack: Next.js App Router, React, TypeScript, Tailwind CSS, and shadcn/ui.
-- npm run build generates the deployable static site in out/.
-- The user accesses the app through a remote HTTPS proxy, while local smoke tests use http://localhost:8080.
-- Internet access is available. Prefer official sources for framework and block lookups, with local fallbacks when external access fails.
+- **Прод:** https://specband.tatnet.app/
+- **Репозиторий:** https://github.com/paulsuhoff-eng/specband, ветка `main`
+- **Локальная папка:** `H:\OPENCODE fprojects\SPC site`
+- **Цепочка публикации:** правка → `git commit` → `git push` → GitHub → tatnet
+  пересобирает статику (~2–3 минуты) → прод
+- **Происхождение:** сайт собран в SourceCraft (Яндекс) по шаблону VibeCraft.
+  Яндекс начал брать деньги за правки, поэтому проект выгружен сюда и правится
+  локально. Остатки платформы: `.sourcecraft/`, `.vibecraft/`, `lib/bridge/`,
+  `components/bridge-provider.tsx`, `components/inspector-overlay.tsx`. Они не
+  мешают сборке; трогать не нужно.
 
-## Request Classification
+## Стек
 
-Every request must remain a static frontend site. Suitable work includes landing pages, portfolios, documentation, marketing pages, dashboards with build-time data, and browser-only interactive experiences.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui,
+lucide-react (иконки), sonner (тосты), tw-animate-css. Тема тёмная: фон
+`#1a110b`, акцент золотой `#f1c35f` — переменные в `app/globals.css`.
 
-If a requested feature requires trusted secrets, server-side writes, private authentication logic, webhooks, scheduled jobs, or persistent shared state, explain that it does not fit this template. Do not simulate a backend with local files, mock API routes, or another persistence layer.
+## Жёсткие ограничения
 
-## Command Policy
+- `next.config.ts` держит `output: "export"`. Сайт — только статика: никаких
+  API-роутов, баз данных, серверных экшенов, авторизации, вебхуков, фоновых
+  задач. tatnet раздаёт готовые файлы из `out/`.
+- **Docker на машине не установлен.** Команды вида `docker compose up` из
+  шаблона SourceCraft здесь не работают и не нужны — всё делается через `npm`.
+- `next/image` работает с `images.unoptimized: true`: файлы отдаются как есть,
+  поэтому вес и размеры картинок — ручная работа (см. раздел «Картинки»).
+- Не удалять и не ломать:
+  - Яндекс.Метрику `99692500` (счётчик + `webvisor`) и строку про cookie в
+    подвале — это аналитика сайта;
+  - `verification` (Яндекс `ff36cbfc6c572c34`, Google) в `app/layout.tsx` —
+    без них слетит подтверждение прав в поисковиках;
+  - `public/sitemap.xml` (`https://specband.tatnet.app/`);
+  - `app/api/health/route.ts` — статический артефакт, отдаётся как файл.
 
-| Action                        | Command                                   | Where |
-| ----------------------------- | ----------------------------------------- | ----- |
-| Check dev server              | docker compose ps                         | host  |
-| Start dev server              | docker compose up -d                      | host  |
-| Restart unhealthy app         | docker compose up -d --force-recreate app | host  |
-| Typecheck                     | npm run typecheck                         | host  |
-| Lint                          | npm run lint                              | host  |
-| Format                        | npm run format                            | host  |
-| Full static check             | npm run check                             | host  |
-| Production static build       | npm run build                             | host  |
-| Inspect shadcn project        | npx shadcn@latest info                    | host  |
-| Add shadcn primitive or block | npx shadcn@latest add <name>              | host  |
-| Install packages              | npm install ...                           | host  |
-| Clean local build output      | rm -rf .next out                          | host  |
+## Команды (все — на хосте, из папки проекта)
 
-- If browser smoke tests are needed, start by checking docker compose ps. If the app container is not running, use docker compose up -d.
-- Restart or recreate the app container only when docker compose ps explicitly shows it as unhealthy. Never use docker compose down.
-- If the app container is running and not unhealthy but the app does not respond, diagnose or report the blocker instead of restarting.
-- If port 8080 is occupied by an unrelated process, report the blocker instead of switching ports.
-- npm run format mutates files. Run it only after code edits.
-- The container has non-standard runtime environment values and can produce false build failures. Diagnose TypeScript, ESLint, React, or formatting issues locally.
+| Задача                  | Команда                                                     |
+| ----------------------- | ----------------------------------------------------------- |
+| Установить зависимости  | `npm install`                                               |
+| Дев-сервер              | `npm run dev` (порт 3000) или `npx next dev -p 8080`        |
+| Проверки (ESLint + tsc) | `npm run check`                                             |
+| Сборка статики          | `npm run build` → `out/`                                    |
+| Форматирование          | `npm run format` (меняет файлы)                             |
+| Опубликовать            | `git add -A && git commit -m "..." && git push origin main` |
 
-## Repo Map
+Дев-сервер на время работы обычно висит на http://localhost:8080.
 
-- Main page: app/page.tsx. Replace the starter screen wholesale on the first real build.
-- Root chrome and metadata: app/layout.tsx. Product name lives in the single appName constant.
-- Global styles and visual utilities: app/globals.css.
-- Reusable components: components/.
-- shadcn/ui primitives: components/ui/.
-- Preview bridge: components/bridge-provider.tsx, components/inspector-overlay.tsx, and lib/bridge/.
-- Platform health artifact: app/api/health/route.ts.
-- Static or build-time data: lib/data.ts when extraction from a page is useful.
+## Структура проекта
 
-## First Real Build
+| Путь                                       | Что внутри                                                                                                          | Когда трогать                     |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| `app/page.tsx`                             | сборка секций главной: hero, «О группе», «Где играем», финальный блок                                               | тексты и порядок секций           |
+| `app/layout.tsx`                           | `appName`, `navLinks`, metadata, Метрика, шапка, подвал                                                             | меню, SEO, аналитика              |
+| `app/globals.css`                          | палитра, шрифт Bicubik, утилиты `card-hover`, `pattern-grid-dark`, `text-glow-soft`, `portrait-zoom`, `event-photo` | цвета, тени, эффекты              |
+| `lib/data.ts`                              | **весь контент**: контакты, фронтмены, преимущества, площадки, галерея, видео, репертуар                            | 90% правок контента               |
+| `components/*.tsx`                         | секции: `repertoire`, `gallery`, `video-card`, `frontmen`, `contact`, `mobile-menu`                                 | разметка конкретной секции        |
+| `components/ui/*`                          | примитивы shadcn (button, card, input, textarea, separator, sonner)                                                 | только при добавлении UI-элемента |
+| `public/assets/`                           | фото и фоны (WebP)                                                                                                  | замена фотографий                 |
+| `public/fonts/`                            | Bicubik (woff2/woff/ttf)                                                                                            | фирменный шрифт                   |
+| `public/sitemap.xml`                       | карта сайта для поисковиков                                                                                         | смена домена                      |
+| `scripts/`, `.vibecraft/`, `.sourcecraft/` | наследие SourceCraft, в сборке не участвует                                                                         | можно игнорировать                |
 
-- Replace the starter page in app/page.tsx.
-- Update only the single appName constant in app/layout.tsx for product naming.
-- Keep app/api/health/route.ts, BridgeProvider, the handshake behavior, the inspector integration, and Toaster.
-- Keep all application routes compatible with static export.
+Якоря навигации: `#about`, `#repertoire`, `#riders`, `#gallery`, `#contacts` —
+все существуют в разметке, при переименовании секции правь `navLinks`.
 
-## Static Data And Interaction
+## Где править контент
 
-- Hardcode small datasets inline or place reusable datasets in lib/data.ts.
-- Server Components may read deterministic local data or fetch public build-time data.
-- Do not use request headers, cookies, sessions, or runtime-only environment values.
-- Dynamic route segments require generateStaticParams() with every deployable path known at build time.
-- Put state, effects, event handlers, browser APIs, and client-side network calls in client components with "use client".
-- Browser-local state such as URL parameters or localStorage is allowed when the product requires it, but it is not shared persistence.
-- Client-side calls to explicitly requested public third-party APIs are allowed. Never expose secrets in browser code.
-- Forms may validate and update local UI state. External form submission requires an explicitly requested browser-safe endpoint.
-- Use zod for non-trivial client form validation and derive form types with z.infer.
+| Что                                         | Где                                                                    |
+| ------------------------------------------- | ---------------------------------------------------------------------- |
+| Телефон, Telegram, MAX, Instagram, VK       | `lib/data.ts` → `contactPhones`, `contactMessengers`, `contactSocials` |
+| Фронтмены (фото, имя, роль, описание)       | `lib/data.ts` → `frontmen`                                             |
+| Блок «Почему СПЕЦИИ»                        | `lib/data.ts` → `advantages` (иконка — компонент из lucide)            |
+| «Где играем» (4 карточки с фото)            | `lib/data.ts` → `eventTypes` (+ `width`/`height` фото)                 |
+| Фото галереи                                | `lib/data.ts` → `galleryPhotos` (`src`, `alt`, `aspectRatio`)          |
+| Видео (обложка, VK-embed, вертикальное/нет) | `lib/data.ts` → `galleryVideos`                                        |
+| Ссылки на репертуар и райдеры               | `lib/data.ts` → `repertoireLinks` (Яндекс.Диск)                        |
+| Заголовки и тексты секций                   | `app/page.tsx`, `components/*`                                         |
+| Title/description сайта                     | `app/layout.tsx` → `metadata`                                          |
 
-## Server And Client Components
+Правило: данные — в `lib/data.ts`, разметка — в компонентах. Не хардкодить
+контент в JSX, если он уже живёт в data.
 
-- app/\*\*/page.tsx is a Server Component by default: no state, effects, event handlers, or browser APIs.
-- Never pass handler props such as onClick, onChange, or onSubmit from a server page into client primitives.
-- Put interactive UI, local state, effects, optimistic updates, and Sonner feedback in client components under components/ with "use client" at the top.
-- Server pages stay thin and pass only plain serializable props into client components.
-- Split components by mixed concerns, not line count. Extract a component when it owns at least two independent state or effect concerns.
+## Картинки
 
-## UI Rules
+Все фото — WebP q95 (ffmpeg `libwebp`), размеры подобраны под реальный показ с
+запасом ×2 под retina. Логотип — lossless WebP с альфой.
 
-- Stay inside shadcn/ui. Do not introduce another component library.
-- Use lucide-react for icons. Do not use emoji icons or other icon sets.
-- Use Sonner for user feedback. Do not use alert() or confirm().
-- Use shadcn Skeleton for loading states.
-- Empty states use a Lucide icon in a muted circle, a one-line message, and an optional CTA.
-- Use tw-animate-css classes such as animate-in fade-in slide-in-from-bottom-4 duration-500.
-- Do not write custom keyframes or add an animation library unless the request truly needs gesture or layout animation.
-- Reuse visual utilities in app/globals.css, including gradient-hero-vibrant, pattern-grid, and card-hover.
-- Limit the page to one flashy visual element.
+| Файл                                                | Ширина / длинная сторона |
+| --------------------------------------------------- | ------------------------ |
+| `spec-stage-bg.webp`, `spec-stage-bg-2.webp` (фоны) | 2560                     |
+| `events/*.webp` (карточки «Где играем»)             | 1200                     |
+| `gallery/gallery-*.webp`                            | 1800 по длинной стороне  |
+| `gallery/video-cover-1..3,8.webp`                   | 800 (16:9)               |
+| `gallery/video-cover-4..7.webp`                     | 405 (9:16)               |
+| `frontmen/polina.webp`                              | 1104                     |
+| `spec-logo.webp`                                    | 1600, lossless, с альфой |
 
-## shadcn Workflow
+Конвертация (ffmpeg лежит в `H:\OPENCODE fprojects\tools\ffmpeg\ffmpeg-9.0.2-essentials_build\bin\`):
 
-- Use the shadcn skill if available; it owns CLI usage, registry and documentation lookup, add and diff flows, and post-add review.
-- Check whether components/ui/<name>.tsx already exists before adding it.
-- Do not overwrite existing UI files if the CLI prompts.
-- If the CLI cannot fetch, continue with local shadcn primitives and project patterns.
-- If a block or registry item is requested without a registry name, use the official @shadcn registry.
+```powershell
+& $ff -i photo.jpg -vf "scale=1200:-2:flags=lanczos" -c:v libwebp `
+  -quality 95 -compression_level 6 -preset photo -pix_fmt yuv420p photo.webp
+# логотип с прозрачностью:
+& $ff -i logo.png -vf "scale=1600:-2:flags=lanczos" -c:v libwebp `
+  -lossless 1 -quality 100 logo.webp
+```
 
-## Assets
+Правила:
 
-For images, media, logos, illustrations, backgrounds, avatars, screenshots, or other visual assets, use the asset-workflow skill if available. Otherwise follow the existing public/ conventions and do not add a new asset pipeline without a requirement.
+- После замены фото обнови `width`/`height` (в `eventTypes`) и `aspectRatio`
+  (в `galleryPhotos`) — от них зависит пропорции в `next/image`.
+- Галерею не уменьшать ниже 1800 px по длинной стороне: лайтбокс показывает
+  файл целиком (`max-w-4xl`, `80vh`), мельче — будет мылить.
+- `frontmen/ruslan.jpg` намеренно оставлен JPEG: исходник 82 КБ, после
+  перекодирования в WebP становится больше. Не «оптимизировать».
+- `public/` уходит на прод целиком, мастеров там держать не нужно: оригиналы
+  лежат в git-истории (коммит `5fdbf2c`), достаются через
+  `git show 5fdbf2c:public/assets/<файл> > <файл>`.
 
-## Build Verification
+## Проверка и публикация
 
-- For completed work, run npm run check and npm run build on the host.
-- Confirm npm run build produces out/.
-- For changed user flows or browser-visible behavior, smoke-test through http://localhost:8080 with playwright-cli.
-- Do not run verification commands through docker compose exec.
-- Treat a static-export build failure as a product constraint violation; do not disable output: "export" to bypass it.
+1. `npm run check` — ESLint и TypeScript должны быть чистыми.
+2. `npm run build` — должен появиться `out/`.
+3. Посмотреть глазами на http://localhost:8080 (особенно мобильную ширину).
+4. `git add -A && git commit -m "..."` и `git push origin main`.
+5. Через ~3 минуты проверить прод: `Invoke-WebRequest https://specband.tatnet.app/`
+   и убедиться, что в HTML появились ожидаемые изменения.
 
-## Common Pitfalls
+Откат: `git revert <commit> && git push origin main` — вернёт предыдущее
+состояние и передеплоит.
 
-- Date math and timezones: treat date-only strings as UTC.
-- Do not mix setDate() or getDate() local-time methods with ISO date strings.
-- Access window, document, navigator, and localStorage only in client components and only after the browser has mounted when necessary.
-- next/image requires static-export-compatible image configuration; do not restore the default server image optimizer.
+## Подводные камни
 
-## PWA And Offline Support
+- **Деплой не мгновенный.** После пуша tatnet 2–3 минуты отдаёт старую версию;
+  HTML идёт с `Cache-Control: no-cache`, так что обновление видно сразу, как
+  только сборка доехала.
+- **`next/image` требует `width`/`height`**, иначе падает сборка. Плюс
+  `images.unoptimized: true` — ресайза на сервере нет.
+- **`git config core.autocrlf`** на этой машине включён: git ругается
+  предупреждениями про LF → CRLF, это нормально и не портит файлы.
+- **`.vibecraft/` весит ~53 МБ** и лежит в репозитории (скриншоты, исходники
+  фото, мусор SourceCraft). На сборку не влияет, но раздувает клон.
+- **Шрифт Bicubik** подключён через `@font-face` в `globals.css`, а основной
+  текст — Geist из `next/font`. Не удалять `public/fonts`, иначе пропадёт
+  фирменная типографика.
+- **Одна страница.** Новые страницы потребуют `generateStaticParams` и
+  отдельного маршрута — статический экспорт это поддерживает, но для лендинга
+  не нужно.
 
-For PWA, home-screen installation, "установка сайта как приложения", or offline support, use the [pwa skill](.opencode/skills/pwa/SKILL.md).
+## Что уже сделано
+
+- **2026-12-03 — переезд на локальную работу.**
+  - Поставлены зависимости, проверено, что проект собирается без SourceCraft и
+    Docker (`npm run build` → `out/`).
+  - Подключён GitHub (`git init` + `origin`), ветка `main` синхронизирована.
+  - Обнаружено, что локальная копия была **старше** GitHub: в ней не хватало
+    Метрики, verification-метатегов, cookie-строки и `public/sitemap.xml`.
+    Всё восстановлено из `origin/main` — папка стала 1:1 с продом.
+- **2026-12-04 — оптимизация картинок.**
+  - Все фото переведены в WebP q95 и уменьшены под реальный показ:
+    **40,6 МБ → 6,0 МБ** (вес `public/`), `out/` 40,8 МБ → 7,1 МБ.
+  - Логотип — lossless WebP с альфой, 175 КБ → 15 КБ.
+  - Качество проверено по SSIM против оригиналов: 0,988–0,997 (визуально
+    неотличимо), логотип — пиксель в пиксель.
+  - `ruslan.jpg` оставлен как есть (перекодирование давало файл толще).
+  - Задеплоено и проверено на проде: 47 ссылок на `.webp`, все отдаются 200
+    с `Content-Type: image/webp`.
+- **2026-12-04 — эта инструкция** (`AGENTS.md` + `README.md`).
+
+## Идеи на будущее (не сделано)
+
+- Вычистить `.vibecraft/` (53 МБ) и `.sourcecraft/` из репозитория.
+- Скрипт `npm run images` для конвертации новых фото одной командой.
+- `<link rel="preload">` для фона hero (LCP) вместо `priority` у `next/image`.
+- Микроразметка `LocalBusiness`/`MusicGroup` + OG-картинка для соцсетей.
+- Проверить, что `BridgeProvider` и инспектор SourceCraft не нужны, и удалить
+  `lib/bridge/`, `components/bridge-provider.tsx`,
+  `components/inspector-overlay.tsx`.
