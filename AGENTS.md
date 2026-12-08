@@ -16,9 +16,8 @@ Next.js, правится локально, публикуется через Gi
   пересобирает статику (~2–3 минуты) → прод
 - **Происхождение:** сайт собран в SourceCraft (Яндекс) по шаблону VibeCraft.
   Яндекс начал брать деньги за правки, поэтому проект выгружен сюда и правится
-  локально. Остатки платформы: `.sourcecraft/`, `.vibecraft/`, `lib/bridge/`,
-  `components/bridge-provider.tsx`, `components/inspector-overlay.tsx`. Они не
-  мешают сборке; трогать не нужно.
+  локально. Наследие платформы (`.vibecraft/`, `.sourcecraft/`, мост инспектора)
+  вычищено 08.12.2026 — см. раздел «Что уже сделано».
 
 ## Стек
 
@@ -31,8 +30,8 @@ lucide-react (иконки), sonner (тосты), tw-animate-css. Тема тё�
 - `next.config.ts` держит `output: "export"`. Сайт — только статика: никаких
   API-роутов, баз данных, серверных экшенов, авторизации, вебхуков, фоновых
   задач. tatnet раздаёт готовые файлы из `out/`.
-- **Docker на машине не установлен.** Команды вида `docker compose up` из
-  шаблона SourceCraft здесь не работают и не нужны — всё делается через `npm`.
+- **Docker на машине не установлен**, и docker-файлы из шаблона SourceCraft
+  удалены. Всё делается через `npm` (дев-сервер, сборка, проверки).
 - `next/image` работает с `images.unoptimized: true`: файлы отдаются как есть,
   поэтому вес и размеры картинок — ручная работа (см. раздел «Картинки»).
 - Не удалять и не ломать:
@@ -48,7 +47,7 @@ lucide-react (иконки), sonner (тосты), tw-animate-css. Тема тё�
 | Задача                  | Команда                                                     |
 | ----------------------- | ----------------------------------------------------------- |
 | Установить зависимости  | `npm install`                                               |
-| Дев-сервер              | `npm run dev` (порт 3000) или `npx next dev -p 8080`        |
+| Дев-сервер              | `npm run dev` (порт 8080)                                   |
 | Проверки (ESLint + tsc) | `npm run check`                                             |
 | Сборка статики          | `npm run build` → `out/`                                    |
 | Форматирование          | `npm run format` (меняет файлы)                             |
@@ -58,18 +57,17 @@ lucide-react (иконки), sonner (тосты), tw-animate-css. Тема тё�
 
 ## Структура проекта
 
-| Путь                                       | Что внутри                                                                                                          | Когда трогать                     |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| `app/page.tsx`                             | сборка секций главной: hero, «О группе», «Где играем», финальный блок                                               | тексты и порядок секций           |
-| `app/layout.tsx`                           | `appName`, `navLinks`, metadata, Метрика, шапка, подвал                                                             | меню, SEO, аналитика              |
-| `app/globals.css`                          | палитра, шрифт Bicubik, утилиты `card-hover`, `pattern-grid-dark`, `text-glow-soft`, `portrait-zoom`, `event-photo` | цвета, тени, эффекты              |
-| `lib/data.ts`                              | **весь контент**: контакты, фронтмены, преимущества, площадки, галерея, видео, репертуар                            | 90% правок контента               |
-| `components/*.tsx`                         | секции: `repertoire`, `gallery`, `video-card`, `frontmen`, `contact`, `mobile-menu`                                 | разметка конкретной секции        |
-| `components/ui/*`                          | примитивы shadcn (button, card, input, textarea, separator, sonner)                                                 | только при добавлении UI-элемента |
-| `public/assets/`                           | фото и фоны (WebP)                                                                                                  | замена фотографий                 |
-| `public/fonts/`                            | Bicubik (woff2/woff/ttf)                                                                                            | фирменный шрифт                   |
-| `public/sitemap.xml`                       | карта сайта для поисковиков                                                                                         | смена домена                      |
-| `scripts/`, `.vibecraft/`, `.sourcecraft/` | наследие SourceCraft, в сборке не участвует                                                                         | можно игнорировать                |
+| Путь                 | Что внутри                                                                                                          | Когда трогать                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| `app/page.tsx`       | сборка секций главной: hero, «О группе», «Где играем», финальный блок                                               | тексты и порядок секций           |
+| `app/layout.tsx`     | `appName`, `navLinks`, metadata, Метрика, шапка, подвал                                                             | меню, SEO, аналитика              |
+| `app/globals.css`    | палитра, шрифт Bicubik, утилиты `card-hover`, `pattern-grid-dark`, `text-glow-soft`, `portrait-zoom`, `event-photo` | цвета, тени, эффекты              |
+| `lib/data.ts`        | **весь контент**: контакты, фронтмены, преимущества, площадки, галерея, видео, репертуар                            | 90% правок контента               |
+| `components/*.tsx`   | секции: `repertoire`, `gallery`, `video-card`, `frontmen`, `contact`, `mobile-menu`                                 | разметка конкретной секции        |
+| `components/ui/*`    | примитивы shadcn (сейчас только `card` и `sonner`)                                                                  | только при добавлении UI-элемента |
+| `public/assets/`     | фото и фоны (WebP)                                                                                                  | замена фотографий                 |
+| `public/fonts/`      | Bicubik (woff2/woff/ttf)                                                                                            | фирменный шрифт                   |
+| `public/sitemap.xml` | карта сайта для поисковиков                                                                                         | смена домена                      |
 
 Якоря навигации: `#about`, `#repertoire`, `#riders`, `#gallery`, `#contacts` —
 все существуют в разметке, при переименовании секции правь `navLinks`.
@@ -149,8 +147,11 @@ lucide-react (иконки), sonner (тосты), tw-animate-css. Тема тё�
   `images.unoptimized: true` — ресайза на сервере нет.
 - **`git config core.autocrlf`** на этой машине включён: git ругается
   предупреждениями про LF → CRLF, это нормально и не портит файлы.
-- **`.vibecraft/` весит ~53 МБ** и лежит в репозитории (скриншоты, исходники
-  фото, мусор SourceCraft). На сборку не влияет, но раздувает клон.
+- **Мастера фото лежат вне репозитория**:
+  `H:\OPENCODE fprojects\_archive\specband-masters\` — полные исходники в
+  разрешении до 7517 px и таблица соответствия файлам сайта. Не удалять: это
+  единственные оригиналы в удобном виде (дубль есть в git-истории, но достаётся
+  через `git show`).
 - **Шрифт Bicubik** подключён через `@font-face` в `globals.css`, а основной
   текст — Geist из `next/font`. Не удалять `public/fonts`, иначе пропадёт
   фирменная типографика.
@@ -177,13 +178,29 @@ lucide-react (иконки), sonner (тосты), tw-animate-css. Тема тё�
   - Задеплоено и проверено на проде: 47 ссылок на `.webp`, все отдаются 200
     с `Content-Type: image/webp`.
 - **2026-12-04 — эта инструкция** (`AGENTS.md` + `README.md`).
+- **2026-12-08 — чистка наследия SourceCraft.**
+  - Удалено из репозитория: `.vibecraft/` (53 МБ исходников и заметок),
+    `.sourcecraft/`, `Dockerfile.dev`, `docker-compose.yml`, `.dockerignore`.
+  - Удалён мост предпросмотра SourceCraft: `lib/bridge/`,
+    `components/bridge-provider.tsx`, `components/inspector-overlay.tsx`
+    (он слушал `postMessage` редактора и на проде делал ничего).
+  - Удалены неиспользуемые примитивы shadcn (`badge`, `button`, `input`,
+    `textarea`, `separator`), `scripts/` (`check-backlog.ts`,
+    `gen-gallery-images.mjs`), docker/backlog-скрипты из `package.json`,
+    зависимости `@base-ui/react`, `class-variance-authority`, `js-yaml`,
+    `tsx`.
+  - Удалены agent-скиллы, завязанные на платформу: `asset-workflow`
+    (ходил в `.vibecraft/assets`) и `pwa` (PWA на сайте нет).
+  - `package.json` переименован в `specband-site`, `npm run dev` теперь на
+    порту 8080.
+  - Мастера фото перед удалением скопированы в
+    `H:\OPENCODE fprojects\_archive\specband-masters\` (вне git) вместе с
+    таблицей соответствия.
+  - Сборка и проверки после чистки — зелёные.
 
 ## Идеи на будущее (не сделано)
 
-- Вычистить `.vibecraft/` (53 МБ) и `.sourcecraft/` из репозитория.
-- Скрипт `npm run images` для конвертации новых фото одной командой.
+- Скрипт `npm run images` для конвертации новых фото одной командой (правила
+  размеров — в разделе «Картинки»).
 - `<link rel="preload">` для фона hero (LCP) вместо `priority` у `next/image`.
 - Микроразметка `LocalBusiness`/`MusicGroup` + OG-картинка для соцсетей.
-- Проверить, что `BridgeProvider` и инспектор SourceCraft не нужны, и удалить
-  `lib/bridge/`, `components/bridge-provider.tsx`,
-  `components/inspector-overlay.tsx`.

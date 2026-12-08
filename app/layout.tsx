@@ -4,7 +4,6 @@ import "./globals.css";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { Flame } from "lucide-react";
-import { BridgeProvider } from "@/components/bridge-provider";
 import { MobileMenu } from "@/components/mobile-menu";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -56,7 +55,6 @@ export default function RootLayout({
             `,
           }}
         />
-        <BridgeProvider />
         <header className="sticky top-0 z-50 w-full border-b border-primary/15 bg-background/10 backdrop-blur-md">
           <div className="container mx-auto px-4 h-16 flex items-center justify-between">
             <Link
